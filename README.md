@@ -1,5 +1,10 @@
 # Math Vision Lab
 
+## Sổ tay kiến trúc và luồng xử lý
+
+[Trang học công khai](https://minhnhatdepzai.github.io/EduVisionAI-Math-Lab/ai-guide/) có sơ đồ tổng chuyển động, 12 bài nền tảng, 8 luồng và 48 câu phỏng vấn. [Phạm vi và bằng chứng](docs/ai-guide/README.md) ghi rõ Playground cục bộ ngày 01/12/2026 mới hơn source bàn giao trong nhánh này. Đoạn mã được kiểm nằm trong sổ tay, không giả liên kết tới file chưa có trong commit cũ. RAG/LangGraph/Langfuse được trình bày như đề xuất, không gán thành integration đang chạy. Trang tĩnh không thay backend/Ollama.
+
+
 Math Vision Lab là mô-đun giải và trực quan hóa toán phổ thông Việt Nam từ lớp 1 đến lớp 9. Mục tiêu không chỉ là đưa ra đáp án, mà còn giúp học sinh nhìn thấy dữ kiện, phép biến đổi và quan hệ toán học qua từng bước.
 
 README này chỉ mô tả Math Lab. Các mô-đun khác của EduVisionAI không thuộc phạm vi tài liệu này.

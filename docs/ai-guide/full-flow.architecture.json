@@ -1,0 +1,1067 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "EduVision AI Math Lab · Một luồng chung từ đề bài đến hình và lời giải",
+    "output": "docs/ai-guide/full-flow.html",
+    "quality_profile": "showcase",
+    "locale": "vi",
+    "translations": {
+      "page.title": "{title}",
+      "diagram.description.workflow": "Sơ đồ toàn bộ luồng RAG của fanpage-chatbot, đã lược giản từ mã nguồn.",
+      "node.focus": "Xem {label}",
+      "node.focus.detail": "Xem {label}, {detail}",
+      "node.context.workflow": "Bước trong luồng",
+      "legend.title": "Chú giải",
+      "legend.workflow.frontend": "Giao diện",
+      "legend.workflow.backend": "Xử lý",
+      "legend.workflow.security": "Điều kiện / kiểm tra",
+      "legend.workflow.messagebus": "Việc nền / giao tin",
+      "legend.workflow.database": "Dữ liệu",
+      "legend.workflow.cloud": "Dịch vụ model",
+      "legend.workflow.external": "Đầu vào",
+      "viewer.toolbar.actions": "Thao tác sơ đồ",
+      "viewer.theme.toggle.title": "Đổi sáng / tối (T)",
+      "viewer.theme.toggle": "Đổi giao diện sáng tối",
+      "viewer.theme.dark": "Tối",
+      "viewer.theme.light": "Sáng",
+      "viewer.motion.live": "Chạy luồng",
+      "viewer.motion.still": "Dừng",
+      "viewer.motion.pause": "Dừng chuyển động",
+      "viewer.motion.resume": "Chạy chuyển động",
+      "viewer.motion.reduced": "Dừng theo cài đặt giảm chuyển động",
+      "viewer.motion.hidden": "Đã dừng khi ẩn trang",
+      "viewer.present.enter": "Xem toàn màn hình",
+      "viewer.present.enter.title": "Toàn màn hình (F)",
+      "viewer.present.exit": "Thoát toàn màn hình",
+      "viewer.present.exit.title": "Thoát (F hoặc Escape)",
+      "viewer.present.present": "Toàn màn hình",
+      "viewer.present.exit.label": "Thoát",
+      "viewer.export.button": "Tải sơ đồ",
+      "viewer.export.button.title": "Tải ảnh hoặc SVG (E)",
+      "viewer.export.diagram": "Xuất sơ đồ",
+      "viewer.export.menu": "Tải sơ đồ",
+      "viewer.export.subtitle": "Ảnh và tệp có thể chia sẻ",
+      "viewer.export.share": "Chia sẻ",
+      "viewer.export.raster": "Ảnh",
+      "viewer.export.vectorMotion": "SVG và chuyển động",
+      "viewer.export.vectorMotion.heading": "SVG và chuyển động",
+      "viewer.export.editable": "Vector có thể chỉnh sửa",
+      "viewer.export.svg.light": "SVG · nền sáng",
+      "viewer.export.svg.dark": "SVG · nền tối",
+      "viewer.export.svg.auto": "SVG · tự động",
+      "viewer.export.motion6s": "Chuyển động 6 giây",
+      "viewer.guide.title": "Khám phá luồng",
+      "viewer.guide.eyebrow": "Hướng dẫn",
+      "viewer.guide.close": "Đóng hướng dẫn",
+      "viewer.guide.actions": "Cách khám phá sơ đồ",
+      "viewer.guide.find": "Tìm một bước",
+      "viewer.guide.find.hint": "Tìm theo tên, vai trò hoặc ID.",
+      "viewer.guide.route": "Theo một đường đi",
+      "viewer.nav.controls": "Điều khiển sơ đồ",
+      "viewer.nav.route": "Theo đường mũi tên",
+      "viewer.nav.route.title": "Theo đường đi (R)",
+      "viewer.nav.route.short": "LUỒNG",
+      "viewer.nav.radar": "Mở bản đồ nhỏ",
+      "viewer.nav.radar.title": "Bản đồ nhỏ (M)",
+      "viewer.nav.radar.short": "BẢN ĐỒ",
+      "viewer.nav.lens": "Xem theo vai trò",
+      "viewer.nav.lens.title": "Vai trò (L)",
+      "viewer.nav.lens.short": "VAI TRÒ",
+      "viewer.nav.find": "Tìm bước",
+      "viewer.nav.find.title": "Tìm bước (/)",
+      "viewer.nav.guide": "Mở hướng dẫn",
+      "viewer.nav.guide.title": "Hướng dẫn (?)",
+      "viewer.nav.zoomOut": "Thu nhỏ",
+      "viewer.nav.zoomOut.title": "Thu nhỏ (-)",
+      "viewer.nav.zoomIn": "Phóng to",
+      "viewer.nav.zoomIn.title": "Phóng to (+)",
+      "viewer.nav.reset": "Về góc nhìn ban đầu",
+      "viewer.nav.reset.title": "Về đầu (0)",
+      "viewer.nav.read": "ĐỌC",
+      "viewer.nav.level.map": "TỔNG THỂ",
+      "viewer.nav.level.read": "ĐỌC",
+      "viewer.nav.level.full": "CHI TIẾT",
+      "viewer.nav.level.auto": "TỰ ĐỘNG",
+      "viewer.outline.title": "Danh sách các bước",
+      "viewer.rail.show": "Ghi chú và danh sách",
+      "viewer.rail.controls": "Bảng bên",
+      "viewer.rail.collapse": "Thu bảng bên",
+      "viewer.rail.bottom": "Đưa ghi chú xuống dưới",
+      "viewer.rail.right": "Đưa ghi chú sang phải",
+      "viewer.common.copied": "Đã sao chép",
+      "viewer.common.copyFailed": "Chưa sao chép được",
+      "viewer.common.copyLink": "Chép liên kết",
+      "viewer.common.clear": "Xóa lựa chọn",
+      "viewer.common.close": "Đóng",
+      "viewer.kind.frontend": "Giao diện",
+      "viewer.kind.backend": "Xử lý",
+      "viewer.kind.database": "Dữ liệu",
+      "viewer.kind.cloud": "Dịch vụ model",
+      "viewer.kind.security": "Kiểm tra",
+      "viewer.kind.messagebus": "Việc nền",
+      "viewer.kind.external": "Đầu vào",
+      "viewer.kind.node": "Bước",
+      "legend.architecture.frontend": "Giao diện",
+      "legend.architecture.backend": "Xử lý",
+      "legend.architecture.database": "Dữ liệu",
+      "legend.architecture.cloud": "Model local",
+      "legend.architecture.security": "Kiểm tra",
+      "legend.architecture.messagebus": "Giao vận",
+      "legend.architecture.external": "Đầu vào",
+      "diagram.description.architecture": "Sơ đồ tổng thể HOSTORA theo source: client/API, chat RAG local, tư vấn, Website Studio và giao dịch."
+    },
+    "repository": {
+      "url": "https://github.com/minhnhatdepzai/EduVisionAI-Math-Lab.git",
+      "revision": "f81af63a5b42787ddc8b95397f11d878f63d4504",
+      "provider": "github",
+      "link_mode": "local-only"
+    }
+  },
+  "components": [
+    {
+      "id": "learner",
+      "type": "external",
+      "label": "Người học",
+      "sublabel": "Chữ / ảnh / quiz",
+      "tag": "Playground cục bộ",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/main.jsx",
+          "line": 1,
+          "end_line": 5
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "type": "backend",
+      "label": "React Playground",
+      "sublabel": "QuizPage là điểm vào",
+      "tag": "Khác frontend legacy",
+      "pos": [
+        300,
+        40
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/math-lab/components/MathLabPage.jsx",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "type": "backend",
+      "label": "Chọn cách học",
+      "sublabel": "Quiz / hệ / chữ-ảnh",
+      "tag": "Không phải mọi lượt gọi AI",
+      "pos": [
+        740,
+        40
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/arithmetic-quiz/QuizPage.jsx",
+          "line": 1,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "type": "backend",
+      "label": "Quiz bằng code",
+      "sublabel": "Sinh câu và đáp án",
+      "tag": "Không gọi LLM",
+      "pos": [
+        40,
+        220
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/arithmetic-quiz/engine.js",
+          "line": 75,
+          "end_line": 108
+        }
+      ]
+    },
+    {
+      "id": "game",
+      "type": "backend",
+      "label": "State trò chơi",
+      "sublabel": "Trả lời / trình diễn",
+      "tag": "Reducer + đồng hồ",
+      "pos": [
+        40,
+        380
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/arithmetic-quiz/QuizPage.jsx",
+          "line": 76,
+          "end_line": 96
+        }
+      ]
+    },
+    {
+      "id": "view",
+      "type": "backend",
+      "label": "Chọn và vẽ view",
+      "sublabel": "Cây JSON + fallback",
+      "tag": "Kiểm nhãn hợp lệ",
+      "pos": [
+        40,
+        540
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/arithmetic-quiz/engine.js",
+          "line": 110,
+          "end_line": 118
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Lịch sử browser",
+      "sublabel": "IndexedDB attempts",
+      "tag": "Settings: localStorage",
+      "pos": [
+        40,
+        700
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/arithmetic-quiz/storage.js",
+          "line": 1,
+          "end_line": 34
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "type": "backend",
+      "label": "Hệ phù hợp grammar",
+      "sublabel": "Nhánh trước model",
+      "tag": "Không bao phủ mọi cách viết",
+      "pos": [
+        340,
+        220
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/wordProblemService.js",
+          "line": 236,
+          "end_line": 244
+        }
+      ]
+    },
+    {
+      "id": "coeff",
+      "type": "backend",
+      "label": "Đọc hai phương trình",
+      "sublabel": "Chuẩn hóa ax+by=c",
+      "tag": "Không tự bỏ phần dư",
+      "pos": [
+        340,
+        380
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/wordProblemService.js",
+          "line": 173,
+          "end_line": 203
+        }
+      ]
+    },
+    {
+      "id": "exact",
+      "type": "backend",
+      "label": "Tính và thế nghiệm",
+      "sublabel": "D, Dx, Dy → x, y",
+      "tag": "Giới hạn số JavaScript",
+      "pos": [
+        340,
+        540
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/wordProblemService.js",
+          "line": 241,
+          "end_line": 277
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "type": "external",
+      "label": "Hình hai đường",
+      "sublabel": "React / SVG",
+      "tag": "Không tự sinh ảnh",
+      "pos": [
+        340,
+        700
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/WordProblemLab.jsx",
+          "line": 15,
+          "end_line": 39
+        }
+      ]
+    },
+    {
+      "id": "input",
+      "type": "backend",
+      "label": "Đề chữ hoặc ảnh",
+      "sublabel": "Giữ đề / chọn lớp",
+      "tag": "Đề ngoài fast-path",
+      "pos": [
+        740,
+        220
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/WordProblemLab.jsx",
+          "line": 128,
+          "end_line": 140
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "type": "backend",
+      "label": "Chuẩn hóa ảnh",
+      "sublabel": "≤2048px → JPEG .92",
+      "tag": "TIFF: trang đầu",
+      "pos": [
+        1010,
+        220
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/wordProblemService.js",
+          "line": 146,
+          "end_line": 167
+        }
+      ]
+    },
+    {
+      "id": "generate",
+      "type": "backend",
+      "label": "Generate theo schema",
+      "sublabel": "Đề + prompt + format",
+      "tag": "Parse chưa chứng minh đúng",
+      "pos": [
+        740,
+        380
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/wordProblemService.js",
+          "line": 280,
+          "end_line": 289
+        }
+      ]
+    },
+    {
+      "id": "proxy",
+      "type": "backend",
+      "label": "Vite proxy /ollama",
+      "sublabel": "Rewrite → loopback",
+      "tag": "Cổng app phiên này: 5174",
+      "pos": [
+        1010,
+        380
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/vite.config.js",
+          "line": 131,
+          "end_line": 140
+        }
+      ]
+    },
+    {
+      "id": "ollama",
+      "type": "cloud",
+      "label": "Ollama local",
+      "sublabel": "qwen3.5:9b-q8_0",
+      "tag": "Review mặc định cùng model",
+      "pos": [
+        1010,
+        540
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/wordProblemService.js",
+          "line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "id": "json",
+      "type": "security",
+      "label": "Parse JSON",
+      "sublabel": "content / thinking",
+      "tag": "Chưa validate đầy đủ shape",
+      "pos": [
+        740,
+        540
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/wordProblemService.js",
+          "line": 58,
+          "end_line": 76
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "backend",
+      "label": "Review lượt riêng",
+      "sublabel": "Đề gốc + solution",
+      "tag": "Ảnh được gửi lại",
+      "pos": [
+        740,
+        700
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/wordProblemService.js",
+          "line": 292,
+          "end_line": 295
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "security",
+      "label": "Có cần sửa?",
+      "sublabel": "verdict / matches / flag",
+      "tag": "Sửa tối đa một lượt",
+      "pos": [
+        740,
+        860
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/wordProblemService.js",
+          "line": 297,
+          "end_line": 309
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "type": "backend",
+      "label": "Sửa toàn lời giải",
+      "sublabel": "Nhận đề và nhận xét",
+      "tag": "Không sửa vô hạn",
+      "pos": [
+        1010,
+        860
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/wordProblemService.js",
+          "line": 298,
+          "end_line": 303
+        }
+      ]
+    },
+    {
+      "id": "recheck",
+      "type": "backend",
+      "label": "Review sau sửa",
+      "sublabel": "Vẫn có thể bất đồng",
+      "tag": "Tổng thường 4 calls",
+      "pos": [
+        1010,
+        1020
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/wordProblemService.js",
+          "line": 304,
+          "end_line": 309
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "type": "external",
+      "label": "Hiện lời giải và hình",
+      "sublabel": "Steps / answer / visual",
+      "tag": "Đồng ý chưa là chứng minh",
+      "pos": [
+        740,
+        1180
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/WordProblemLab.jsx",
+          "line": 163,
+          "end_line": 174
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "type": "security",
+      "label": "Cảnh báo / lỗi",
+      "sublabel": "Cần kiểm tra thêm",
+      "tag": "Timeout, parse, model lỗi",
+      "pos": [
+        1010,
+        1180
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/word-problem/WordProblemLab.jsx",
+          "line": 141,
+          "end_line": 144
+        }
+      ]
+    },
+    {
+      "id": "legacy",
+      "type": "external",
+      "label": "Math Lab tích hợp",
+      "sublabel": "Nhánh source riêng",
+      "tag": "Chưa chạy toàn stack",
+      "pos": [
+        40,
+        1100
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/features/math-lab/components/MathLabLegacyPage.jsx",
+          "line": 1,
+          "end_line": 25
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "FastAPI / TeacherUser",
+      "sublabel": "analyze / plan",
+      "tag": "Quyền route backend",
+      "pos": [
+        340,
+        1100
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "master_be/app/api/math_lab.py",
+          "line": 47,
+          "end_line": 100
+        }
+      ]
+    },
+    {
+      "id": "semantic",
+      "type": "backend",
+      "label": "Analyzer → semantic",
+      "sublabel": "Grammar / provider",
+      "tag": "Giữ dữ kiện và unknown",
+      "pos": [
+        340,
+        1260
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "master_be/app/services/math_lab/analyzer.py",
+          "line": 2630,
+          "end_line": 2668
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "type": "backend",
+      "label": "Decision / pedagogy",
+      "sublabel": "VisualPlanBuilder",
+      "tag": "Logic có kiểm soát",
+      "pos": [
+        340,
+        1420
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "master_be/app/services/math_lab/foundation.py",
+          "line": 27,
+          "end_line": 58
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "backend",
+      "label": "Scene / world state",
+      "sublabel": "Dữ liệu hình trong bộ nhớ",
+      "tag": "Không phải database riêng",
+      "pos": [
+        340,
+        1580
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "master_be/app/services/math_lab/foundation.py",
+          "line": 96,
+          "end_line": 131
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "type": "database",
+      "label": "History / feedback",
+      "sublabel": "Storage theo user",
+      "tag": "Không tự online-train",
+      "pos": [
+        40,
+        1580
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "master_be/app/api/math_lab.py",
+          "line": 106,
+          "end_line": 162
+        }
+      ]
+    },
+    {
+      "id": "dataset",
+      "type": "database",
+      "label": "Dữ liệu training",
+      "sublabel": "Nguồn / split / version",
+      "tag": "Khác request người học",
+      "pos": [
+        740,
+        1420
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "training/math_lab/dataset_version.json",
+          "line": 1,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "id": "train",
+      "type": "backend",
+      "label": "Trainer / adapter",
+      "sublabel": "Cây / LoRA / QLoRA",
+      "tag": "Các tác vụ khác nhau",
+      "pos": [
+        1010,
+        1420
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "training/arithmetic_quiz/train_visual_selector.py",
+          "line": 1,
+          "end_line": 38
+        }
+      ]
+    },
+    {
+      "id": "eval",
+      "type": "security",
+      "label": "So với baseline",
+      "sublabel": "Holdout cùng điều kiện",
+      "tag": "Loss giảm chưa đủ",
+      "pos": [
+        1010,
+        1580
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "training/math_lab/benchmarks/model_ledger.json",
+          "line": 39,
+          "end_line": 65
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "type": "database",
+      "label": "Ledger quyết định",
+      "sublabel": "Candidate chưa promote",
+      "tag": "Không suy thành runtime",
+      "pos": [
+        740,
+        1580
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "training/math_lab/benchmarks/model_ledger.json",
+          "line": 1,
+          "end_line": 65
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "learner-react",
+      "from": "learner",
+      "to": "react"
+    },
+    {
+      "id": "react-choose",
+      "from": "react",
+      "to": "choose"
+    },
+    {
+      "id": "choose-question",
+      "from": "choose",
+      "to": "question",
+      "label": "Quiz"
+    },
+    {
+      "id": "question-game",
+      "from": "question",
+      "to": "game"
+    },
+    {
+      "id": "game-view",
+      "from": "game",
+      "to": "view"
+    },
+    {
+      "id": "view-store",
+      "from": "view",
+      "to": "store",
+      "label": "Lượt đã trả lời"
+    },
+    {
+      "id": "choose-system",
+      "from": "choose",
+      "to": "system",
+      "label": "Hệ chữ"
+    },
+    {
+      "id": "system-coeff",
+      "from": "system",
+      "to": "coeff"
+    },
+    {
+      "id": "coeff-exact",
+      "from": "coeff",
+      "to": "exact"
+    },
+    {
+      "id": "exact-graph",
+      "from": "exact",
+      "to": "graph"
+    },
+    {
+      "id": "choose-input",
+      "from": "choose",
+      "to": "input",
+      "label": "Chữ / ảnh"
+    },
+    {
+      "id": "input-generate",
+      "from": "input",
+      "to": "generate",
+      "label": "Chữ"
+    },
+    {
+      "id": "input-image",
+      "from": "input",
+      "to": "image",
+      "label": "Ảnh"
+    },
+    {
+      "id": "image-generate",
+      "from": "image",
+      "to": "generate",
+      "label": "Ảnh chuẩn hóa"
+    },
+    {
+      "id": "generate-proxy",
+      "from": "generate",
+      "to": "proxy"
+    },
+    {
+      "id": "proxy-ollama",
+      "from": "proxy",
+      "to": "ollama"
+    },
+    {
+      "id": "ollama-json",
+      "from": "ollama",
+      "to": "json",
+      "label": "JSON"
+    },
+    {
+      "id": "json-review",
+      "from": "json",
+      "to": "review"
+    },
+    {
+      "id": "review-check",
+      "from": "review",
+      "to": "check"
+    },
+    {
+      "id": "check-answer",
+      "from": "check",
+      "to": "answer",
+      "label": "Đồng ý"
+    },
+    {
+      "id": "check-repair",
+      "from": "check",
+      "to": "repair",
+      "label": "Cần sửa"
+    },
+    {
+      "id": "repair-recheck",
+      "from": "repair",
+      "to": "recheck"
+    },
+    {
+      "id": "recheck-answer",
+      "from": "recheck",
+      "to": "answer",
+      "label": "Đạt sau sửa"
+    },
+    {
+      "id": "recheck-warning",
+      "from": "recheck",
+      "to": "warning",
+      "label": "Chưa đạt"
+    },
+    {
+      "id": "warning-answer",
+      "from": "warning",
+      "to": "answer",
+      "label": "Giữ cảnh báo"
+    },
+    {
+      "id": "legacy-auth",
+      "from": "legacy",
+      "to": "auth"
+    },
+    {
+      "id": "auth-semantic",
+      "from": "auth",
+      "to": "semantic"
+    },
+    {
+      "id": "semantic-plan",
+      "from": "semantic",
+      "to": "plan"
+    },
+    {
+      "id": "plan-scene",
+      "from": "plan",
+      "to": "scene"
+    },
+    {
+      "id": "scene-history",
+      "from": "scene",
+      "to": "history",
+      "label": "Khi lưu qua API"
+    },
+    {
+      "id": "dataset-train",
+      "from": "dataset",
+      "to": "train"
+    },
+    {
+      "id": "train-eval",
+      "from": "train",
+      "to": "eval"
+    },
+    {
+      "id": "eval-ledger",
+      "from": "eval",
+      "to": "ledger"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Cách đọc và nguồn",
+      "items": [
+        "Nhánh trên là Playground đang được mở ở cổng 5174; quiz và hệ phù hợp grammar xử lý bằng code.",
+        "Nhánh Math Lab tích hợp phía dưới có source nhưng chưa chạy toàn stack trong phiên. Training là nhánh riêng.",
+        "Mã local mới hơn GitHub cũ. Source được đóng snapshot nội bộ và kiểm hash; xem source-notes.html trong sổ tay."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "AI giải và soát vẫn có giới hạn",
+      "items": [
+        "Nhánh model có generate + review; nếu cần thêm một repair và một review. Reviewer mặc định cùng model.",
+        "Schema gửi provider rồi JSON.parse; chưa validate đầy đủ shape ở call site frontend này.",
+        "Confidence là số tự báo. Hai lượt đồng ý không chứng minh hình, dữ kiện và mọi phép biến đổi đều đúng."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Ảnh và trạng thái lỗi",
+      "items": [
+        "Ảnh kiểm ≤50 MiB; giữ tỷ lệ, cạnh dài ≤2048; xuất JPEG .92. TIFF hiện lấy trang đầu.",
+        "Reviewer/repair nhận lại ảnh chuẩn hóa. Text và ảnh chia sẻ ngân sách timeout 120/180 giây khi browser hỗ trợ.",
+        "Các mũi tên là trách nhiệm và nhánh chính; lỗi transport/parse có thể dừng trước khi có review cuối."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "RAG, LangGraph, Langfuse là phần mở rộng",
+      "items": [
+        "Chưa có ba integration này trong đường main → QuizPage → wordProblemService đã kiểm.",
+        "RAG có thể thêm học liệu có nguồn; LangGraph điều phối state/nhánh; Langfuse quan sát bước thực thi.",
+        "Không vẽ chúng thành dịch vụ đang chạy. Bàn thực hành trong sổ tay giải thích đề xuất bằng dữ liệu synthetic."
+      ]
+    }
+  ]
+}

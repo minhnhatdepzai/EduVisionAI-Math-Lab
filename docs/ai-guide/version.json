@@ -1,0 +1,24 @@
+{
+  "name": "EduVision AI Math Lab Fieldnotes",
+  "version": "2026.12.01.1",
+  "sourceReviewedAt": "2026-12-01",
+  "localEvidenceRevision": "f81af63a5b42787ddc8b95397f11d878f63d4504",
+  "publicBaseRevision": "2fcd753f008e3f1628a5780422f0b121e4ed6d12",
+  "localCodeDiffersFromPublicBase": true,
+  "scope": [
+    "12-foundations",
+    "8-flows",
+    "48-stages",
+    "48-interview-questions",
+    "3-simulation-labs",
+    "33-node-system-map",
+    "local-source-excerpts"
+  ],
+  "runtimeEvidence": {
+    "localApp": "http://127.0.0.1:5174",
+    "linearSystem": "x=3;y=2;zero model calls",
+    "textSmoke": "15-6=9;2 model calls;missing givens values in UI",
+    "imageSmoke": "synthetic 3x+5=20; x=5;2 model calls",
+    "fullBackendStarted": false
+  }
+}

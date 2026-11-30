@@ -1,0 +1,26 @@
+import { createHash } from 'node:crypto';
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+const source = resolve('docs/ai-guide');
+const output = resolve('_site');
+if (existsSync(output)) throw new Error('Package into a fresh _site directory');
+const commit = process.env.GITHUB_SHA;
+if (!/^[a-f0-9]{40}$/.test(commit || '')) throw new Error('GITHUB_SHA must be a full commit SHA');
+const publicFiles = ['index.html','guide.css','content.js','guide.js','source-notes.html','full-flow.html','full-flow.svg','full-flow.png','favicon.ico'];
+const readPublic = path => {
+  const stat = lstatSync(path);
+  if (!stat.isFile() || stat.isSymbolicLink()) throw new Error('Expected a regular public file');
+  return readFileSync(path);
+};
+const assets = publicFiles.map(name => ({name,body:readPublic(resolve(source,name))}));
+const manifest = JSON.parse(readPublic(resolve(source,'version.json')));
+manifest.sourceCommit = commit;
+manifest.sha256 = Object.fromEntries(assets.map(({name,body})=>[name,createHash('sha256').update(body).digest('hex')]));
+manifest.bytes = Object.fromEntries(assets.map(({name,body})=>[name,body.length]));
+mkdirSync(resolve(output,'ai-guide'),{recursive:true});
+for (const {name} of assets) copyFileSync(resolve(source,name),resolve(output,'ai-guide',name));
+copyFileSync(resolve(source,'favicon.ico'),resolve(output,'favicon.ico'));
+writeFileSync(resolve(output,'ai-guide/version.json'),JSON.stringify(manifest,null,2)+'\n');
+writeFileSync(resolve(output,'.nojekyll'),'');
+writeFileSync(resolve(output,'index.html'),'<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=ai-guide/"><title>EduVision AI Math Lab — Sổ tay kiến trúc</title><a href="ai-guide/">Mở trang học EduVision AI Math Lab</a></html>\n');
+console.log(`Packaged ${publicFiles.length} guide assets for ${commit.slice(0,7)}`);
